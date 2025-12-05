@@ -1,3 +1,5 @@
+/// <reference path="./product.d.ts" />
+
 import { NextFunction, Request, Response } from "express";
 import ProductRepository from "./product.repository";
 import { error } from "console";

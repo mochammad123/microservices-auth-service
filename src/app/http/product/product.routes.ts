@@ -2,7 +2,7 @@ import { Router } from "express";
 import productController from "./product.controller";
 import { authMiddleware } from "../../../libs/middlewares/auth.middleware";
 
-const router = Router();
+const router: Router = Router();
 
 // Public routes
 router.get("/", productController.getProducts);
