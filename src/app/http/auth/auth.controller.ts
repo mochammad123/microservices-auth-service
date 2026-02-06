@@ -41,7 +41,7 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     const repository = new AuthRepository();
 
     // check if user exists
-    const user = await repository.findByUsername(data.username);
+    const user = await repository.findByUsernameForLogin(data.username);
     if (!user) {
       return res.status(401).json({
         error: "Username atau password salah",
@@ -49,9 +49,9 @@ const login = async (req: Request, res: Response, next: NextFunction) => {
     }
 
     // check if password is correct
-    const isPasswordCorrect = await bcrypt.compare(
+    const isPasswordCorrect = await repository.comparePassword(
       data.password,
-      user.password
+      user.password,
     );
     if (!isPasswordCorrect) {
       return res.status(401).json({

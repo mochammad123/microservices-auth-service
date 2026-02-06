@@ -8,6 +8,12 @@ declare namespace IUser {
     updated_at: Date;
   }
 
-  interface RequestRegister
-    extends Omit<ResponseUser, "id" | "created_at" | "updated_at"> {}
+  interface ResponseUserWithPassword extends ResponseUser {
+    password: string;
+  }
+
+  interface RequestRegister extends Omit<
+    ResponseUserWithPassword,
+    "id" | "created_at" | "updated_at"
+  > {}
 }

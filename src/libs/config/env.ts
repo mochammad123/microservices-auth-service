@@ -14,10 +14,7 @@ const envSchema = z.object({
   DB_USER: z.string(),
   DB_PASSWORD: z.string(),
   JWT_SECRET: z.string().min(32),
-  JWT_EXPIRES_IN: z
-    .string()
-    .transform(Number)
-    .default(7 * 24 * 60 * 60 * 1000),
+  JWT_EXPIRES_IN: z.string().default("7d"),
 });
 
 export const env = envSchema.parse(process.env);

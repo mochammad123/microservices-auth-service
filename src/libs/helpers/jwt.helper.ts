@@ -8,7 +8,7 @@ export interface JWTPayload {
 
 export const generateToken = (payload: JWTPayload) => {
   const options: SignOptions = {
-    expiresIn: Number(env.JWT_EXPIRES_IN),
+    expiresIn: env.JWT_EXPIRES_IN as jwt.SignOptions["expiresIn"],
   };
   return jwt.sign(payload, env.JWT_SECRET as Secret, options);
 };
